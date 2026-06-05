@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL -A \"Mozilla/5.0\" \"https://legacylakesideresort.com\" -o /tmp/lls.html -w \"HTTP %{http_code} | final URL: %{url_effective}\\\\n\")",
+      "Read(//tmp/**)",
+      "Bash(grep -ioE '\\(generator|wix|squarespace|godaddy|wordpress|webflow|shopify|duda|weebly\\)[^\"<>]{0,40}' /tmp/lls.html)",
+      "Bash(curl -sL -A \"Mozilla/5.0\" \"https://www.legacylakesideresort.com/privacy-policy\" -o /tmp/pp.html -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(sed -n 's/<[^>]*>//gp' /tmp/pp.html)"
+    ]
+  }
+}

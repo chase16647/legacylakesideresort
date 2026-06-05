@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, accommodations } from '../data/site.js';
+
+const heroSlides = [
+  '/images/lake-view.webp',
+  '/images/fall-trees.webp',
+  '/images/cottages.webp',
+  '/images/fall-hike.webp',
+  '/images/resort-entrance.webp',
+];
+
+const featured = accommodations.slice(0, 3);
+const experiences = [
+  { title: 'Fish', img: '/images/fishing.jpg', text: 'Cast a line into Spitzer Lake and reel in walleye, bass, and sunfish from sunrise to sunset.' },
+  { title: 'Adventure', img: '/images/fall-hike.jpg', text: 'Hike wooded trails, paddle the shoreline, and explore 30 acres of natural Minnesota beauty.' },
+  { title: 'Relax', img: '/images/scenery.jpg', text: 'Unwind by a crackling campfire under a sky full of stars. This is what slowing down feels like.' },
+];
+---
+
+<Layout>
+  <!-- HERO SLIDESHOW -->
+  <section class="hero" id="hero" data-slides={JSON.stringify(heroSlides)}>
+    <div class="hero-slides" aria-hidden="true">
+      {heroSlides.map((img, i) => (
+        <div class:list={['hero-slide', { 'is-active': i === 0 }]} style={`background-image: url('${img}')`}></div>
+      ))}
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="container hero-inner">
+      <p class="hero-eyebrow"><span class="hero-rule"></span>Clitherall, Minnesota &middot; On Spitzer Lake<span class="hero-rule"></span></p>
+      <h1>Where family traditions<br />and memories are made.</h1>
+      <p class="hero-sub">A premier northwoods lakeside resort set on 30 acres of tranquil beauty. Escape from it all and find your favorite spot by the water.</p>
+      <div class="hero-actions">
+        <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Your Stay</a>
+        <a href="/accommodations" class="btn btn--outline-light">View Accommodations</a>
+      </div>
+    </div>
+
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Slideshow navigation">
+      {heroSlides.map((_, i) => (
+        <button class:list={['hero-dot', { 'is-active': i === 0 }]} data-slide={i} aria-label={`Go to slide ${i + 1}`}></button>
+      ))}
+    </div>
+  </section>
+
+  <!-- WELCOME -->
+  <section class="section section--cream">
+    <div class="container narrow text-center reveal">
+      <p class="eyebrow">Welcome to Legacy Lakeside Resort</p>
+      <h2>Escape to your own slice of paradise</h2>
+      <hr class="divider center" />
+      <p class="lead">
+        Legacy Lakeside Resort is a premier destination where family traditions and memories are made.
+        Find your favorite spot on our 30 acres of tranquil beauty and enjoy all the things nature has to offer.
+      </p>
+      <p>
+        Whether it's catching the sunrise over Spitzer Lake or enjoying a campfire under the stars, there's
+        something here for everyone. We've created a place you'll want to return to year after year to continue
+        your legacy of family fun and making memories.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURED IMAGE STRIP -->
+  <section class="strip" style={`background-image: linear-gradient(rgba(28, 39, 59,0.25), rgba(28, 39, 59,0.45)), url('/images/lake-view.jpg')`}>
+    <div class="container strip-inner reveal">
+      <h2>Not just a resort — an experience to remember.</h2>
+      <p>{site.motto}</p>
+    </div>
+  </section>
+
+  <!-- ACCOMMODATIONS PREVIEW -->
+  <section class="section section--deep">
+    <div class="container">
+      <div class="text-center reveal">
+        <p class="eyebrow">A Place to Call Home</p>
+        <h2>Cabins, cottages &amp; lakeside rooms</h2>
+        <hr class="divider center" />
+        <p class="lead" style="max-width:620px;margin-inline:auto;">
+          From cozy studio cottages to a cabin that sleeps twelve, every stay comes with a full kitchen,
+          warm comforts, and the quiet of the northwoods.
+        </p>
+      </div>
+
+      <div class="grid grid-3 cards">
+        {featured.map((unit) => (
+          <article class="card reveal">
+            <a href={`/accommodations#${unit.slug}`} class="card-media">
+              <img src={unit.image} alt={unit.name} loading="lazy" />
+              <span class="card-sleeps">Sleeps {unit.sleeps}</span>
+            </a>
+            <div class="card-body">
+              <h3>{unit.name}</h3>
+              <p>{unit.short}</p>
+              <a href={`/accommodations#${unit.slug}`} class="card-link">Discover more &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="text-center" style="margin-top:48px;">
+        <a href="/accommodations" class="btn btn--outline">See All Accommodations</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="text-center reveal">
+        <p class="eyebrow">Things to Do</p>
+        <h2>Fish. Adventure. Relax.</h2>
+        <hr class="divider center" />
+      </div>
+      <div class="grid grid-3">
+        {experiences.map((x) => (
+          <article class="exp reveal">
+            <div class="exp-media"><img src={x.img} alt={x.title} loading="lazy" /></div>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section class="section section--pine">
+    <div class="container narrow text-center reveal">
+      <p class="eyebrow">Coming Soon</p>
+      <h2>An event center &amp; wedding venue</h2>
+      <hr class="divider center" />
+      <p class="lead">
+        Imagine the view of Spitzer Lake as your wedding backdrop, or a serene place to park your RV.
+        Stay tuned for exciting things to come — our event center and RV sites will be available for
+        reservations soon.
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-band" style={`background-image: linear-gradient(rgba(28, 39, 59,0.62), rgba(28, 39, 59,0.7)), url('/images/fall-trees.jpg')`}>
+    <div class="container text-center reveal">
+      <h2>Come in as guests.<br />Leave as family.</h2>
+      <p class="cta-sub">Your cabin on the lake is waiting. Reserve your stay today.</p>
+      <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Check Availability</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero slideshow */
+  .hero {
+    position: relative;
+    color: var(--cream);
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-slides { position: absolute; inset: 0; z-index: 0; }
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.04) translateZ(0);
+    transition: opacity 1100ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    animation: kenburns 9s linear forwards;
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.08) translateZ(0); }
+    to   { transform: scale(1.0) translateZ(0); }
+  }
+  /* Scrim: darker top & bottom for legibility against any photo */
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(28,39,59,0.55) 0%, rgba(28,39,59,0.30) 35%, rgba(28,39,59,0.45) 70%, rgba(19,27,42,0.75) 100%),
+      radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 40%, rgba(19,27,42,0.45) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 60px 0; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ecd9b6;
+    margin: 0 0 1.2rem;
+    text-shadow: 0 1px 8px rgba(19,27,42,0.7);
+  }
+  .hero-rule { width: 38px; height: 1px; background: var(--brass); opacity: 0.85; }
+  .hero h1 {
+    color: var(--white);
+    margin-bottom: 0.3em;
+    text-shadow: 0 2px 24px rgba(19,27,42,0.5);
+  }
+  .hero-sub {
+    max-width: 600px; margin: 0 auto 2rem;
+    font-size: 1.22rem;
+    color: rgba(255,255,255,0.95);
+    text-shadow: 0 1px 14px rgba(19,27,42,0.6);
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* Slideshow dots */
+  .hero-dots {
+    position: absolute; z-index: 2;
+    bottom: 34px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px;
+  }
+  .hero-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.75);
+    background: transparent; cursor: pointer; padding: 0;
+    transition: all 0.3s ease;
+  }
+  .hero-dot:hover { border-color: var(--brass); }
+  .hero-dot.is-active { background: var(--brass); border-color: var(--brass); transform: scale(1.15); }
+
+  @media (max-width: 560px) {
+    .hero-eyebrow { gap: 10px; letter-spacing: 0.18em; font-size: 0.68rem; }
+    .hero-rule { width: 22px; }
+  }
+
+  /* Strip / quote bands */
+  .strip {
+    background-size: cover; background-position: center; background-attachment: fixed;
+    color: var(--cream); text-align: center; padding: clamp(80px,12vw,140px) 0;
+  }
+  .strip-inner h2 { color: var(--white); max-width: 760px; margin: 0 auto 0.4em; }
+  .strip-inner p { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--brass); margin: 0; }
+
+  /* Accommodation cards */
+  .cards { margin-top: 56px; }
+  .card { background: var(--cream); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+  .card-media { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .card:hover .card-media img { transform: scale(1.05); }
+  .card-sleeps { position: absolute; bottom: 12px; left: 12px; background: rgba(28, 39, 59,0.85); color: var(--cream); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 12px; border-radius: 2px; }
+  .card-body { padding: 24px 26px 28px; }
+  .card-body h3 { margin-bottom: 0.35em; }
+  .card-link { font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Experiences */
+  .exp { text-align: center; margin-top: 40px; }
+  .exp-media { aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; width: 220px; height: 220px; margin: 0 auto 22px; box-shadow: var(--shadow-card); }
+  .exp-media img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Final CTA */
+  .cta-band { background-size: cover; background-position: center; color: var(--cream); text-align: center; padding: clamp(90px,13vw,150px) 0; }
+  .cta-band h2 { color: var(--white); }
+  .cta-sub { font-size: 1.18rem; color: rgba(246,241,231,0.92); margin-bottom: 1.8rem; }
+
+  @media (max-width: 768px) {
+    .strip { background-attachment: scroll; }
+  }
+</style>
+
+<script>
+  // Hero crossfade slideshow — preloads all images so crossfades have zero decode lag
+  const hero = document.getElementById('hero');
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+
+  if (hero && slides.length > 1) {
+    const urls = JSON.parse(hero.dataset.slides || '[]');
+
+    // Force browser to fetch + decode every slide upfront.
+    // Until this resolves, the perceived "pause then fade" is the next image still decoding.
+    const preload = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = img.onerror = () => {
+        // decode() ensures pixel data is rasterized, not just downloaded
+        if (img.decode) img.decode().catch(() => {}).finally(resolve);
+        else resolve();
+      };
+      img.src = src;
+    });
+
+    let current = 0;
+    let timer = null;
+    const INTERVAL = 5500;
+
+    const go = (next) => {
+      const target = ((next % slides.length) + slides.length) % slides.length;
+      if (target === current) return;
+      slides[current].classList.remove('is-active');
+      dots[current]?.classList.remove('is-active');
+      current = target;
+      slides[current].classList.add('is-active');
+      dots[current]?.classList.add('is-active');
+    };
+
+    const start = () => { stop(); timer = setInterval(() => go(current + 1), INTERVAL); };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        go(Number(dot.dataset.slide));
+        start();
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    // Wait until every slide is decoded before kicking off the cycle.
+    // The first slide is already in the DOM (and active), so the user sees it immediately —
+    // we just need the rest ready before the first crossfade fires.
+    Promise.all(urls.map(preload)).then(start);
+  }
+</script>

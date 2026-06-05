@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+
+<Layout title="Privacy Policy" description="Privacy Policy for Legacy Lakeside Resort.">
+  <PageHero eyebrow="Legacy Lakeside Resort" title="Privacy Policy" image="/images/scenery.jpg" />
+
+  <section class="section section--cream">
+    <div class="container narrow legal">
+      <p>
+        Legacy Lakeside Resort respects your privacy. By opting into our SMS messaging service, you agree to the
+        following terms regarding how we handle your data.
+      </p>
+
+      <h3>Data Collection</h3>
+      <p>
+        We collect your name, email address, mailing address, and mobile phone number when you sign up for SMS
+        updates. This information is collected via our website contact form, by email, through your rental
+        agreement, or through our third-party reservation system.
+      </p>
+
+      <h3>Data Usage</h3>
+      <p>We use your data solely for sending informational and reservation-related messages.</p>
+
+      <h3>Data Security</h3>
+      <p>We protect your data with secure storage measures to prevent unauthorized access.</p>
+
+      <h3>Data Retention</h3>
+      <p>We retain your information while you are subscribed to our SMS service. You may request deletion at any time.</p>
+
+      <h3>Message &amp; Data Rates</h3>
+      <p>
+        Message and data rates may apply. Your mobile carrier may charge fees for sending or receiving text
+        messages, especially if you do not have an unlimited texting or data plan. Messages are recurring, and
+        message frequency varies.
+      </p>
+
+      <h3>Help &amp; Opting Out</h3>
+      <p>
+        Contact Legacy Lakeside Resort at <a href={site.phoneHref}>{site.phone}</a> or
+        <a href={`mailto:${site.email}`}>{site.email}</a> for HELP or to STOP receiving messages. You can opt out
+        of the SMS list at any time by replying STOP or UNSUBSCRIBE, or by emailing us. After unsubscribing, you
+        will receive a final SMS to confirm, and we will remove your number from our list within 24 hours. Reply
+        HELP at any time for additional assistance.
+      </p>
+
+      <h3>Non-Sharing Clause</h3>
+      <p>
+        We do not share your data with third parties for marketing purposes. Legacy Lakeside Resort will not sell,
+        rent, or share collected mobile numbers. Mobile opt-in and consent are never shared with anyone for any
+        purpose.
+      </p>
+
+      <p class="legal-updated">Last updated: June 2026</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal h3 { margin-top: 2em; }
+  .legal p { color: var(--charcoal-soft); }
+  .legal-updated { margin-top: 3em; font-style: italic; font-size: 0.9rem; }
+</style>

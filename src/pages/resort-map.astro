@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const q = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`);
+---
+
+<Layout title="Resort Map" description="Find your way around Legacy Lakeside Resort and get directions to our location on Spitzer Lake in Clitherall, Minnesota.">
+  <PageHero
+    eyebrow="Find Your Way"
+    title="Resort Map & Directions"
+    subtitle="Set on 30 acres along Spitzer Lake in Clitherall, Minnesota."
+    image="/images/outside-view.jpg"
+  />
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="map-grid">
+        <div class="map-info reveal">
+          <p class="eyebrow">Getting Here</p>
+          <h2>We can't wait to welcome you</h2>
+          <hr class="divider" />
+          <p class="lead">
+            Legacy Lakeside Resort is nestled on the quiet shores of Spitzer Lake, just minutes from West
+            Battle Lake and Clitherall Lake in the heart of Otter Tail County.
+          </p>
+          <address class="addr">
+            <strong>{site.name}</strong><br />
+            {site.address.street}<br />
+            {site.address.city}, {site.address.state} {site.address.zip}
+          </address>
+          <p>
+            <a href={site.phoneHref}>{site.phone}</a><br />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <a href={`https://maps.google.com/?q=${q}`} target="_blank" rel="noopener" class="btn btn--outline">Get Directions</a>
+        </div>
+
+        <div class="map-embed reveal">
+          <iframe
+            title="Map to Legacy Lakeside Resort"
+            src={`https://www.google.com/maps?q=${q}&output=embed`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="onsite-note reveal">
+        <p>
+          A printed map of the grounds — showing each cabin, the cottages, the Northern Loon Hideaway, fire
+          pits, and the lakefront — is provided at check-in to help you find your way around the resort.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .map-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; }
+  .addr { font-style: normal; margin: 0 0 14px; line-height: 1.8; }
+  .map-embed { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); aspect-ratio: 4/3; }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; }
+  .onsite-note { max-width: 760px; margin: 56px auto 0; text-align: center; font-style: italic; color: var(--charcoal-soft); }
+
+  @media (max-width: 900px) {
+    .map-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>

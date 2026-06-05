@@ -1,0 +1,103 @@
+---
+import { site, nav } from '../data/site.js';
+const { pathname } = Astro.url;
+const isActive = (href) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={site.name}>
+      <img src="/images/logo.png" alt={site.name} class="brand-logo" />
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-cta">
+      <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Now</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    {nav.map((item) => (
+      <a href={item.href} class:list={['mobile-link', { active: isActive(item.href) }]}>{item.label}</a>
+    ))}
+    <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary mobile-book">Book Now</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--pine);
+    box-shadow: 0 2px 18px rgba(28, 39, 59, 0.25);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+  }
+  .brand-logo { height: 58px; width: auto; }
+  .main-nav { display: flex; gap: 30px; margin-left: auto; }
+  .nav-link {
+    color: rgba(246, 241, 231, 0.9);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--white); border-bottom-color: var(--brass); }
+  .header-cta { margin-left: 8px; }
+
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .nav-toggle span { width: 26px; height: 2px; background: var(--cream); transition: 0.3s; }
+
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 24px 24px;
+    background: var(--pine);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-link {
+    color: var(--cream);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(246, 241, 231, 0.12);
+  }
+  .mobile-link.active { color: var(--brass); }
+  .mobile-book { margin-top: 16px; text-align: center; }
+
+  @media (max-width: 940px) {
+    .main-nav, .header-cta { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

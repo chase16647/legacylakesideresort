@@ -1,0 +1,29 @@
+---
+const { title, subtitle, image = '/images/lake-view.jpg', eyebrow } = Astro.props;
+---
+
+<section class="page-hero" style={`background-image: linear-gradient(rgba(28, 39, 59,0.55), rgba(28, 39, 59,0.62)), url('${image}')`}>
+  <div class="container page-hero-inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {subtitle && <p class="page-hero-sub">{subtitle}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background-size: cover;
+    background-position: center;
+    color: var(--cream);
+    text-align: center;
+    padding: clamp(90px, 16vw, 180px) 0 clamp(70px, 12vw, 130px);
+  }
+  .page-hero h1 { color: var(--white); }
+  .page-hero .eyebrow { color: var(--brass); }
+  .page-hero-sub {
+    max-width: 640px;
+    margin: 0.6rem auto 0;
+    font-size: 1.15rem;
+    color: rgba(246, 241, 231, 0.92);
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const rules = [
+  { title: 'Arrival & Departure', items: ['Check-In: 3:00 – 6:00 pm', 'Check-Out: 11:00 am', 'Quiet Time: 11:00 pm – 8:00 am', `Need to check in after hours? Please call ${site.phone} to make special arrangements.`] },
+  { title: 'Age Requirement', items: ['Must be 21 years of age to rent.'] },
+  { title: 'Cancellation Policy', items: ['30-day cancellation required prior to arrival to receive a full refund.', 'Cancellations less than 30 days prior to arrival, and early check-outs, will not receive a refund.', 'No refund for weather-related events or early departure.'] },
+  { title: 'Day Visitors', items: ['Day visitors are welcome, but we allow only a limited number per day and all visitors must be approved prior to arrival.', 'A charge of $10 per day per person applies.', 'Day visitors must park in the overflow lot with a departure time of 9:00 pm.'] },
+  { title: 'Additional Overnight Guests', items: ['If you have more people staying in your cabin than the base rate includes, an additional charge will apply.'] },
+  { title: 'Speed Limit', items: ['For everyone’s safety, please honor the 7 mph speed limit. There will be NO exceptions.'] },
+  { title: 'Parking Policy', items: ['Parking allowed in designated areas only — parking passes must be visible at all times.', '1 vehicle allowed per reservation; additional cars must park in the overflow lot.', 'Please do not drive on the grass or park in the roadways.'] },
+  { title: 'Pet Policy', items: ['Pets are ONLY allowed inside the cabins. A $100 fee per pet applies.', 'All pets must be kept on a leash of 6 feet or less and may not be left unattended.', 'You are responsible for cleaning up after your pet and for any damage, including pet-hair removal.', 'Pets should be up to date on state-required vaccinations. Aggressive pets will be prohibited from returning.'] },
+  { title: 'Fire Pit & Outside Firewood', items: ['Outdoor firewood must carry the Minnesota Certified Safe-to-Move logo with proof of purchase.', 'Firewood is for sale on-site for $5 a bundle.', 'Burning plastic, trash, or glass in fire pits is prohibited.'] },
+  { title: 'Not Allowed at Any Time', items: ['Fireworks, firearms, illegal drugs, and the consumption of alcohol in common areas.', 'No ATVs or golf carts.'] },
+  { title: 'Common Courtesies & Safety', items: ['Please keep your area tidy and dispose of all bagged trash in resort containers/dumpsters.', 'Parents are responsible for children at all times; children under 12 must be accompanied by an adult.', 'Alcoholic beverages are restricted to your reserved room/cabin — please drink responsibly.', 'All cabins, cottages, and rooms are non-smoking (including cigarettes and vapes).', 'Please respect neighbors: no loud music or foul language, and observe quiet hours.'] },
+];
+---
+
+<Layout title="Resort Rules" description="Resort rules and policies for Legacy Lakeside Resort, including check-in times, cancellation policy, pet policy, and guest courtesies.">
+  <PageHero
+    eyebrow="We Look Forward to Your Visit"
+    title="Resort Rules & Policies"
+    subtitle="A few guidelines to keep Legacy Lakeside peaceful, safe, and welcoming for every family."
+    image="/images/fall-hike.jpg"
+  />
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="rules-grid">
+        {rules.map((r) => (
+          <article class="rule reveal">
+            <h3>{r.title}</h3>
+            <ul>{r.items.map((it) => <li>{it}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+
+      <p class="amend reveal">
+        We reserve the right to amend these rules and policies at any time. If you choose to break any of our
+        rules or policies, you may be asked to leave without a refund and prohibited from returning.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .rules-grid { columns: 2; column-gap: 44px; }
+  .rule { break-inside: avoid; margin-bottom: 36px; padding-bottom: 8px; }
+  .rule h3 { color: var(--pine); border-bottom: 2px solid var(--brass); display: inline-block; padding-bottom: 6px; margin-bottom: 14px; }
+  .rule ul { margin: 0; padding-left: 20px; }
+  .rule li { margin-bottom: 8px; color: var(--charcoal-soft); }
+  .amend { max-width: 760px; margin: 24px auto 0; text-align: center; font-style: italic; color: var(--charcoal-soft); }
+
+  @media (max-width: 760px) {
+    .rules-grid { columns: 1; }
+  }
+</style>

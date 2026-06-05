@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+
+<Layout title="Terms & Conditions" description="Terms and conditions for Legacy Lakeside Resort messaging and reservations.">
+  <PageHero eyebrow="Legacy Lakeside Resort" title="Terms & Conditions" image="/images/fall-trees.jpg" />
+
+  <section class="section section--cream">
+    <div class="container narrow legal">
+      <h3>Messaging Terms &amp; Conditions</h3>
+      <ol>
+        <li>The messaging program consists of general conversational messaging to answer questions and provide support to customers.</li>
+        <li>You can cancel the SMS service at any time by texting STOP to the number from which you received messages. We will send a confirmation message, after which you will no longer receive SMS messages from us. To rejoin, simply sign up again.</li>
+        <li>If you are experiencing issues with the messaging program, reply HELP for assistance, or contact us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+        <li>Carriers are not liable for delayed or undelivered messages.</li>
+        <li>Message and data rates may apply for any messages sent to or from us. Message frequency varies based on communication needs. For questions about your text or data plan, contact your wireless provider.</li>
+        <li>For questions regarding privacy, please read our <a href="/privacy-policy">Privacy Policy</a>.</li>
+      </ol>
+
+      <h3>Reservations &amp; Cancellations</h3>
+      <p>
+        A 30-day cancellation notice is required prior to arrival to receive a full refund. Cancellations made
+        less than 30 days prior to the arrival date, and early check-outs, will not receive a refund. No refunds
+        are provided for weather-related events or early departure. Full resort policies are available on our
+        <a href="/resort-rules">Resort Rules</a> page.
+      </p>
+
+      <p class="legal-updated">Last updated: June 2026</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal h3 { margin-top: 2em; }
+  .legal p, .legal li { color: var(--charcoal-soft); }
+  .legal ol { padding-left: 22px; }
+  .legal li { margin-bottom: 12px; }
+  .legal-updated { margin-top: 3em; font-style: italic; font-size: 0.9rem; }
+</style>

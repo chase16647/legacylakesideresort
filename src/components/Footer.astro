@@ -1,0 +1,91 @@
+---
+import { site, nav } from '../data/site.js';
+const year = new Date().getFullYear();
+const mapsQuery = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`);
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/logo.png" alt={site.name} class="footer-logo" />
+      <p class="footer-motto">{site.motto}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <address>
+        <a href={`https://maps.google.com/?q=${mapsQuery}`} target="_blank" rel="noopener">
+          {site.address.street}<br />
+          {site.address.city}, {site.address.state} {site.address.zip}
+        </a>
+      </address>
+      <p>
+        <a href={site.phoneHref}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Reserve Your Stay</h4>
+      <p class="footer-book-copy">Your cabin on the lake is waiting.</p>
+      <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Check Availability</a>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="container footer-bar-inner">
+      <span>&copy; {year} {site.name}. All rights reserved.</span>
+      <span class="footer-legal">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms-conditions">Terms &amp; Conditions</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--pine); color: rgba(246, 241, 231, 0.82); }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr;
+    gap: 40px;
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+  .footer-logo { height: 76px; width: auto; margin-bottom: 18px; }
+  .footer-motto { font-family: var(--font-display); font-size: 1.3rem; font-style: italic; color: var(--cream); }
+  .footer-col h4 {
+    color: var(--brass);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: rgba(246, 241, 231, 0.82); }
+  .footer-col a:hover { color: var(--brass); }
+  address { font-style: normal; margin-bottom: 14px; }
+  .footer-book-copy { font-size: 0.98rem; }
+
+  .footer-bar { border-top: 1px solid rgba(246, 241, 231, 0.14); padding: 22px 0; }
+  .footer-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.82rem; }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { color: rgba(246, 241, 231, 0.7); }
+
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bar-inner { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
